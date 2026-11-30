@@ -51,7 +51,7 @@ const Sound = {
   init() {
     for (const [name, loop] of Object.entries(this.defs)) {
       const a = new Audio();
-      a.preload = 'auto'; a.loop = loop; a.src = `assets/audio/${name}.mp3`;
+      a.preload = 'auto'; a.loop = loop; a.src = `${name}.mp3`;
       this.ch[name] = { el: a, vol: 0, raf: 0, timer: 0 };
     }
   },
@@ -227,7 +227,7 @@ async function preload() {
     c.el.addEventListener('canplaythrough', res, { once: true });
     c.el.addEventListener('error', res, { once: true });
   });
-  jobs.push(img('assets/img/gotham-wide.jpg'), img('assets/img/signal.jpg'), img('assets/img/logo-poster.jpg'));
+  jobs.push(img('gotham-wide.jpg'), img('signal.jpg'), img('logo-poster.jpg'));
   jobs.push(vid(el.vLogo), vid(el.vRoof), vid(el.vRain));
   Object.values(Sound.ch).forEach(c => jobs.push(aud(c)));
   jobs.push(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve());
