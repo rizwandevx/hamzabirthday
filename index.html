@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow">
+<title>The City Is Waiting</title>
+<meta name="description" content="Something special is approaching.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400;500&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ═════════ CINEMATIC STAGE ═════════ -->
+<main id="stage" aria-live="off">
+
+  <!-- Gotham world: skyline + Bat-Signal (parallax) -->
+  <section id="world" class="layer" aria-hidden="true">
+    <div id="cam">
+      <div class="p" data-depth="10"><img class="world-bg" src="assets/img/gotham-wide.jpg" alt="" decoding="async"></div>
+      <div class="p" data-depth="26"><div class="signal"><img src="assets/img/signal.jpg" alt="" decoding="async"></div></div>
+    </div>
+  </section>
+
+  <!-- Batman on the rooftop (provided footage) -->
+  <section id="roof" class="layer" aria-hidden="true">
+    <div id="roof-frame">
+      <video id="v-roof" muted playsinline preload="auto" loop disablepictureinpicture>
+        <source src="assets/video/batman-roof.mp4" type="video/mp4">
+        <source src="assets/video/batman-roof.webm" type="video/webm">
+      </video>
+    </div>
+  </section>
+
+  <!-- Logo reveal (provided footage) -->
+  <section id="logo" class="layer" aria-hidden="true">
+    <video id="v-logo" muted playsinline preload="auto" disablepictureinpicture poster="assets/img/logo-poster.jpg">
+      <source src="assets/video/logo.mp4" type="video/mp4">
+      <source src="assets/video/logo.webm" type="video/webm">
+    </video>
+    <div id="logo-sweep"></div>
+  </section>
+
+  <!-- Atmosphere -->
+  <div id="mist" class="layer" aria-hidden="true">
+    <div class="p" data-depth="34"><div class="fog fog-a"></div></div>
+    <div class="p" data-depth="52"><div class="fog fog-b"></div></div>
+  </div>
+  <video id="v-rain" class="layer" muted playsinline loop preload="auto" aria-hidden="true" disablepictureinpicture>
+    <source src="assets/video/rain.mp4" type="video/mp4">
+    <source src="assets/video/rain.webm" type="video/webm">
+  </video>
+  <canvas id="rain" class="layer" aria-hidden="true"></canvas>
+  <div id="grade" class="layer" aria-hidden="true"></div>
+  <div id="grain" class="layer" aria-hidden="true"></div>
+  <div id="flash" class="layer" aria-hidden="true"></div>
+  <div id="bars" aria-hidden="true"><i></i><i></i></div>
+
+  <!-- Intro captions -->
+  <div id="intro-text" aria-hidden="true">
+    <p class="t-city">GOTHAM CITY</p>
+    <p class="t-date">DECEMBER 01, 2026</p>
+  </div>
+
+  <!-- ═════════ MAIN CONTENT ═════════ -->
+  <div id="main-ui">
+    <div class="center">
+      <h1 class="title rv" data-d="0">THE CITY<br class="br"> IS WAITING.</h1>
+      <p class="sub rv" data-d="1500">Something special is approaching.</p>
+
+      <ul class="dossier rv" data-d="2700">
+        <li><span class="k">SUBJECT</span><span class="v">HAMZA</span></li>
+        <li><span class="k">STATUS</span><span class="v v-flick">CLASSIFIED</span></li>
+        <li><span class="k">MISSION</span><span class="v">BIRTHDAY</span></li>
+      </ul>
+
+      <section id="countdown" class="rv" data-d="4000" aria-label="Countdown to the birthday">
+        <p class="cd-eyebrow"><span>WAITING FOR YOUR BIRTHDAY</span></p>
+        <div class="cd-grid" role="timer" aria-live="off">
+          <div class="unit"><span class="num" data-u="days">00</span><span class="lab">DAYS</span></div>
+          <div class="unit"><span class="num" data-u="hours">00</span><span class="lab">HOURS</span></div>
+          <div class="unit"><span class="num" data-u="minutes">00</span><span class="lab">MINUTES</span></div>
+          <div class="unit"><span class="num" data-u="seconds">00</span><span class="lab">SECONDS</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Filled by js/main.js only when the countdown reaches zero -->
+    <section id="reveal" aria-live="polite"></section>
+  </div>
+
+  <!-- Discreet chrome -->
+  <p id="corner" aria-hidden="true">GOTHAM CITY &nbsp;/&nbsp; 12.01.2026</p>
+  <button id="sound" type="button" aria-pressed="true" aria-label="Toggle sound"><span class="dot"></span><span id="sound-label">SOUND ON</span></button>
+  <button id="skip" type="button" aria-label="Skip intro">SKIP INTRO <span aria-hidden="true">&rsaquo;</span></button>
+
+  <!-- Cinematic loader / entry gate -->
+  <div id="loader">
+    <div class="ld-inner">
+      <p class="ld-title">GOTHAM CITY</p>
+      <div class="ld-line"><i id="ld-bar"></i></div>
+      <p class="ld-status" id="ld-status">ESTABLISHING TRANSMISSION</p>
+      <button id="enter" type="button" disabled>ENTER GOTHAM</button>
+      <p class="ld-hint">Best experienced with sound</p>
+    </div>
+  </div>
+
+  <noscript><p style="position:fixed;inset:auto 0 40% 0;text-align:center;color:#8da2b7;font:16px sans-serif;z-index:200">This transmission requires JavaScript.</p></noscript>
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>
